@@ -101,6 +101,13 @@ class BellIcon {
 				stage.close();
 			});
 
+			scene.setOnKeyTyped(event -> {
+				if (event.getCharacter().charAt(0) == 27) {
+					audioOutput.stopPlaying();
+					stage.close();
+				}
+			});
+
 			stage.setOnCloseRequest(event -> audioOutput.stopPlaying());
 
 			stage.setAlwaysOnTop(true);
